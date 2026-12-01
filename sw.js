@@ -1,13 +1,9 @@
-// App-Hülle offline verfügbar halten. Netz zuerst, damit Änderungen sofort ankommen;
-// Graph/OneDrive-Anfragen laufen nicht über den Cache.
-const CACHE = "tasksnap-v1";
-const SHELL = [
-  "./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
-  "vendor/msal-browser.min.js", "icon-180.png", "icon-192.png", "icon-512.png",
-];
+// App-Hülle offline verfügbar halten. Netz zuerst, damit neue Fassungen sofort ankommen;
+// Graph/OneDrive-Anfragen (andere Herkunft) laufen nicht über den Cache.
+const CACHE = "tasksnap-v2";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "index.html"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
